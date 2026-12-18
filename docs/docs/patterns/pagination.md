@@ -4,6 +4,8 @@ title: Pagination
 description: Handle paginated queries with query parameters in Query Cache Flow cache keys
 ---
 
+The [detail preload resolver](./detail-preload.md) also searches fresh cached list pages, including filtered variants.
+
 # Pagination
 
 Query Cache Flow supports paginated queries by including query parameters in cache keys. This ensures each page of data has its own cache entry.

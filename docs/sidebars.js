@@ -53,6 +53,7 @@ const sidebars = {
       label: 'Patterns',
       items: [
         'patterns/wrapper-hooks',
+        'patterns/detail-preload',
         'patterns/cascade-invalidation',
         'patterns/optimistic-updates',
         'patterns/pagination',

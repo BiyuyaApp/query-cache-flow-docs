@@ -10,6 +10,24 @@ export const createQueryGroupCRUD = <T = string>(
 ): QueryGroupCRUD<T>
 ```
 
+## Detail Preload Options (BIYD-1523)
+
+The optional preview configuration extends the existing factory without changing its CRUD keys or normalizers.
+
+```typescript
+declare function createQueryGroupCRUD<Id, Preview extends { id: Id }>(
+  entityName: string,
+  preload?: DetailPreloadOptions<Id, Preview>,
+): QueryGroupCRUD<Id, Preview>
+```
+
+- `schema`: destination Zod object schema for the permitted visual fields.
+- `prepare`: optional authorization and enrichment callback, with `id`, `userId` and a fresh cache `read` helper in its context.
+- `sources`: optional ordered list sources, tried after the entity's own authenticated list. A source specifies an entity, optional scope and optional row projector.
+- `detail.useQueryOptions(id, allowPreview)`: returns ordinary generated-hook query options and a typed presentation projection. Wrap the generated result in `withDetailPreview` to expose the projection while the GET is pending.
+
+See [Preloading Detail Data from Cached Lists](../patterns/detail-preload.md) for registration, authorization, freshness and consumer rules.
+
 ## Parameters
 
 ### `entityName`
