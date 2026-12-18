@@ -59,6 +59,8 @@ function AccountsList() {
 
 ### Detail Query with ID
 
+Use [detail preloading](./detail-preload.md) when an authenticated list has a safe read-only projection of its detail.
+
 ```typescript
 import { accountsQueryGroup } from './queryGroups';
 import { useAccount as generatedUseAccount } from 'src/generated';
